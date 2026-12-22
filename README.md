@@ -1,4 +1,4 @@
-# NixOS-Guide
+# typstOs Konfiguration
 
 ![Titelseite, Lesehilfe und Kapitel „Nix & System“ des NixOS-Guide](assets/vorschau.png)
 
