@@ -82,9 +82,9 @@
 
 // ─── Modi (Überschriften 3. Ebene) ─────────────────────────────────────
 #let modi = (
-  deklarativ:  (form: "kreis",   zusatz: "Aus dem Repository"),
-  optionen:    (form: "dreieck", zusatz: "API-Referenz · CLI"),
-  erweiterbar: (form: "quadrat", zusatz: "Noch nicht im Repository"),
+  declarative: (form: "kreis",   zusatz: "From the repository"),
+  options:     (form: "dreieck", zusatz: "API reference · CLI"),
+  extensible:  (form: "quadrat", zusatz: "Not in the repository yet"),
 )
 
 #let plain(c) = {
@@ -183,7 +183,7 @@
 #let nixos(code, datei: "configuration.nix") = konfig(datei, code, marke: "NixOS")
 
 /// Vorschlag: Beispielcode, der (noch) nicht im Repository steht.
-#let vorschlag(code, datei: "configuration.nix") = konfig(datei, code, marke: "Vorschlag")
+#let vorschlag(code, datei: "configuration.nix") = konfig(datei, code, marke: "Suggestion")
 
 /// Home-Manager-Konfiguration (Optionen aus der Home-Manager-Referenz).
 #let hm(code, datei: "home.nix") = konfig(datei, code, marke: "Home Manager")
@@ -215,13 +215,13 @@
     inset: (x: 5pt, y: 5pt),
     align: left + top,
     stroke: (_, y) => (top: if y == 0 { 1.2pt + schwarz } else if y == 1 { 0.8pt + schwarz }, bottom: 0.4pt + linie),
-    table.header(..("Option", "Beschreibung (Referenz)", "CLI · Handbuch").map(k =>
+    table.header(..("Option", "Description (reference)", "CLI · Manual").map(k =>
       text(size: 6.2pt, weight: "bold", tracking: 0.14em, fill: grau, upper(k)))),
     ..zeilen.pos().map(((o, typ, std, beschreibung, cli)) => (
       {
         text(font: mono, size: 7.4pt, weight: "bold", hyphenate: false, brechbar(o))
         linebreak()
-        text(size: 6.4pt, fill: grau)[#typ#if std != none [ · Standard: #text(font: mono, std)]]
+        text(size: 6.4pt, fill: grau)[#typ#if std != none [ · default: #text(font: mono, std)]]
       },
       beschreibung,
       als-mono(cli),
@@ -237,7 +237,7 @@
     inset: (x: 10pt, y: 8pt),
     fill: color.mix((c, 16%), (papier, 84%), space: oklab),
     stroke: (left: 4pt + c),
-    text(size: 8.8pt)[#text(size: 6.8pt, weight: "bold", tracking: 0.14em)[HINWEIS]#h(8pt)#body],
+    text(size: 8.8pt)[#text(size: 6.8pt, weight: "bold", tracking: 0.14em)[NOTE]#h(8pt)#body],
   )
 }
 
@@ -246,7 +246,7 @@
   programm-zaehler.step()
   [#heading(level: 2, name)#metadata((name: name, art: art))<lexikon-eintrag>]
   let felder = (
-    ("Paket", paket), ("Konfiguration", konfig), ("Doku", doku), ("Art", art),
+    ("Package", paket), ("Configuration", konfig), ("Docs", doku), ("Kind", art),
   ).filter(f => f.at(1) != none)
   if felder.len() > 0 {
     block(above: 0pt, below: 1.3em, sticky: true, breakable: false, grid(
@@ -284,20 +284,20 @@
     context box(width: 9pt, height: 4pt, fill: farbe-an(it.element.location())),
     [#text(font: mono, size: 8.6pt, it.body()) #box(width: 1fr, repeat(gap: 3pt, text(fill: linie)[.])) #text(font: mono, size: 8.6pt, it.page())],
   ))
-  outline(title: [Inhalt], depth: 2, indent: 0pt)
+  outline(title: [Contents], depth: 2, indent: 0pt)
 }
 
 #let lesehilfe() = {
-  heading(level: 1, numbering: none)[Lesehilfe]
+  heading(level: 1, numbering: none)[Reading guide]
   block(below: 1.6em, text(size: 11pt)[
-    Dieser Guide beschreibt ausschließlich die eigene NixOS-Konfiguration
-    (`__nixos__`, Hosts thinkpad und thinktop). Die #strong[Form] zeigt den Modus,
-    die #strong[Farbe] das Werkzeug: Jedes Programm hat einen festen Platz im Spektrum.
+    This guide describes nothing but my own NixOS configuration
+    (`__nixos__`, hosts thinkpad and thinktop). The #strong[shape] shows the mode,
+    the #strong[colour] the tool: every program has a fixed place in the spectrum.
   ])
   let texte = (
-    deklarativ: [Der tatsächlich genutzte Ausschnitt aus dem Repository — mit Datei und Modul (NixOS oder Home Manager) im Reiter.],
-    optionen:   [Jede verwendete Option mit Typ, Standard und Beschreibung aus der API-Referenz. Die Spalte #emph[CLI] nennt Befehl, Flag oder Manpage derselben Einstellung — zum Nachschlagen mit `--help` oder `man`.],
-    erweiterbar: [Optionen aus der Referenz mit hoher praktischer Relevanz, die das Repository noch nicht setzt — zum späteren Ergänzen. Gleicher Aufbau wie #emph[Optionen].],
+    declarative: [The excerpt actually used in the repository — with file and module (NixOS or Home Manager) in the tab.],
+    options:     [Every option used, with type, default and description from the API reference. The #emph[CLI] column names the command, flag or man page for the same setting — to look up with `--help` or `man`.],
+    extensible:  [Options from the reference with high practical relevance that the repository does not set yet — to add later. Same layout as #emph[Options].],
   )
   grid(columns: (1fr,) * 3, column-gutter: 10pt,
     ..modi.pairs().map(((name, m)) => block(
@@ -313,7 +313,7 @@
     )),
   )
   v(1.4em)
-  heading(level: 4, outlined: false)[Farbspektrum der Programme]
+  heading(level: 4, outlined: false)[Colour spectrum of the programs]
   context {
     let eintraege = query(<lexikon-eintrag>)
     let n = eintraege.len()
@@ -327,17 +327,17 @@
       ))),
     ))
   }
-  heading(level: 4, outlined: false)[Quellen]
-  tabelle(("Kürzel", "Referenz"),
-    [NixOS], [NixOS-Optionsreferenz (`nixos-unstable`, options.json)],
-    [Home Manager], [Home-Manager-Optionsreferenz (nix-community.github.io/home-manager)],
-    [Flake], [Dokumentation des jeweiligen Projekts: Stylix, agenix, mango],
-    [Lua], [README bzw. `:help` des Neovim-Plugins],
+  heading(level: 4, outlined: false)[Sources]
+  tabelle(("Label", "Reference"),
+    [NixOS], [NixOS option reference (`nixos-unstable`, options.json)],
+    [Home Manager], [Home Manager option reference (nix-community.github.io/home-manager)],
+    [Flake], [Documentation of the respective project: Stylix, agenix, mango],
+    [Lua], [README or `:help` of the Neovim plugin],
   )
-  heading(level: 4, outlined: false)[Orientierung]
-  [Ein Kapitel trägt die Farbe seines ersten Programms: im Kapitelkopf, im
-  Inhaltsverzeichnis und im Daumenregister am rechten Seitenrand. Im Inhaltsverzeichnis
-  verrät die Farbmarke jedes Programms seine Position im Spektrum.]
+  heading(level: 4, outlined: false)[Orientation]
+  [A chapter carries the colour of its first program: in the chapter header, in the
+  table of contents and in the thumb index on the right edge. In the table of contents,
+  each program's colour mark shows its position in the spectrum.]
 }
 
 #let register() = {
@@ -383,7 +383,7 @@
     place(top + left, dx: x0, dy: 18mm, grid(columns: (w / regenbogen.len(),) * regenbogen.len(),
       ..regenbogen.map(c => rect(width: 100%, height: 4mm, fill: c))))
     place(top + left, dx: x0, dy: 26mm,
-      text(size: 7.5pt, weight: "bold", tracking: 0.24em)[NIXOS · DEKLARATIV · DOSSIER])
+      text(size: 7.5pt, weight: "bold", tracking: 0.24em)[NIXOS · DECLARATIVE · DOSSIER])
     // Komposition: Quadrat – Kreis – Dreieck auf gemeinsamer Grundlinie, in
     // Grautönen, damit nur der Spektrumsbalken farbig ist
     place(top + left, dx: x0, dy: 84mm, square(size: 62mm, fill: schwarz))
@@ -405,10 +405,10 @@
     ))
     place(top + left, dx: x0, dy: 252mm, block(width: w, grid(
       columns: (1fr,) * 4, column-gutter: 10pt,
-      feld("Autor", if autor == none { "—" } else { autor }),
+      feld("Author", if autor == none { "—" } else { autor }),
       feld("Version", version),
-      feld("Stand", datum.display("[day].[month].[year]")),
-      feld("Satz", "Typst"),
+      feld("Date", datum.display("[day] [month repr:long] [year]")),
+      feld("Typeset", "Typst"),
     )))
     place(bottom + right, dx: -x0, dy: -14mm, grid(columns: 3, column-gutter: 4pt,
       square(size: 6pt, fill: schwarz), circle(radius: 3pt, fill: rgb("#D8D2C5")),
@@ -429,7 +429,7 @@
   body,
 ) = {
   set document(title: titel, author: if autor == none { () } else { autor })
-  set text(font: sans, size: 9.5pt, lang: "de", fill: schwarz, hyphenate: true)
+  set text(font: sans, size: 9.5pt, lang: "en", region: "gb", fill: schwarz, hyphenate: true)
   set par(justify: false, leading: 0.68em, spacing: 1.1em)
   set heading(numbering: "1.1")
   set list(marker: text(size: 7pt)[■], indent: 2pt, body-indent: 7pt)

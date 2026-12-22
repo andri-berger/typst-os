@@ -1,132 +1,137 @@
-# typstOs Konfiguration
+# typstOs configuration
 
-![Titelseite, Lesehilfe und Kapitel „Nix & System“ des NixOS-Guide](assets/vorschau.png)
+![Cover, reading guide and the chapter "Nix & System" of the NixOS guide](assets/vorschau.png)
 
-**Das ganze System als Beschreibung, nicht als Abfolge von Befehlen.**
+**The whole system as a description, not as a sequence of commands.**
 
-Ein Guide zur eigenen NixOS-Konfiguration, gesetzt mit [Typst](https://typst.app). Er hat
-nur ein Thema: den **deklarativen** Weg. Keine Befehle, die man sich merken muss, keine
-Dotfiles, die man von Hand pflegt. Es zählt allein, was in der Konfiguration steht, denn
-`nixos-rebuild switch` stellt genau diesen Zustand her, reproduzierbar auf jedem Rechner.
+A guide to my own NixOS configuration, typeset with [Typst](https://typst.app). It has
+a single subject: the **declarative** way. No commands to memorise, no dotfiles to
+maintain by hand. All that counts is what is written in the configuration, because
+`nixos-rebuild switch` produces exactly that state, reproducibly on every machine.
 
-## Herzstück: deklarativ
+The guide itself is written in German.
 
-Jedes Werkzeug wird über seine NixOS- bzw. Home-Manager-Optionen beschrieben:
+## The core: declarative
 
-- **Was gesetzt ist:** der echte Ausschnitt aus dem Konfigurations-Repository
-- **Was es bedeutet:** jede Option mit Typ, Standardwert und Beschreibung aus der API-Referenz
-- **Was möglich wäre:** praxisrelevante Optionen, die sich später ergänzen lassen
+Every tool is described through its NixOS or Home Manager options:
 
-Die Befehlszeile tritt nur als Verweis auf: Eine Spalte nennt zu jeder Option die passende
-CLI bzw. Manpage, damit sich Details mit `--help` oder `man` nachschlagen lassen. Eingestellt
-wird trotzdem nur deklarativ.
+- **What is set:** the actual excerpt from the configuration repository
+- **What it means:** every option with type, default and description from the API reference
+- **What is possible:** practically relevant options that can be added later
 
-Gestaltung nach Bauhaus-Prinzipien: Grundformen, strenges Raster, ein Farbspektrum.
+The command line only appears as a reference: one column names the matching CLI or man
+page for each option, so details can be looked up with `--help` or `man`. Settings
+themselves are made declaratively only.
 
-## Aufbau eines Eintrags
+Design follows Bauhaus principles: basic shapes, a strict grid, one colour spectrum.
 
-| Form | Abschnitt | Inhalt |
+## Structure of an entry
+
+| Shape | Section | Content |
 |---|---|---|
-| ● Kreis | **Deklarativ** (Kern) | Auszug aus dem Repository, mit Datei und Ebene (NixOS / Home Manager) im Reiter |
-| ▲ Dreieck | **Optionen** | Jede verwendete Option: Typ, Standardwert, Beschreibung aus der Referenz und die passende CLI bzw. Manpage |
-| ■ Quadrat | **Erweiterbar** | Praxisrelevante Optionen, die noch nicht gesetzt sind |
+| ● Circle | **Deklarativ** (core) | Excerpt from the repository, with file and layer (NixOS / Home Manager) in the tab |
+| ▲ Triangle | **Optionen** | Every option used: type, default, description from the reference and the matching CLI or man page |
+| ■ Square | **Erweiterbar** | Practically relevant options that are not set yet |
 
-Jedes Programm erhält automatisch eine eigene Farbe aus einem Regenbogen mit 10 Ankerfarben,
-in Dokumentreihenfolge aufsteigend. Kommen Programme hinzu, wird die Abstufung feiner.
+Each program automatically gets its own colour from a rainbow of 10 anchor colours,
+ascending in document order. As programs are added, the steps become finer.
 
-## Bauen
+## Building
 
-Voraussetzungen: Typst ≥ 0.13 und die Schriften **Inter** und **JetBrains Mono**.
+Requirements: Typst ≥ 0.13 and the fonts **Inter** and **JetBrains Mono**.
 
 ```sh
-typst compile --root . guide.typ     # erzeugt guide.pdf
-typst watch   --root . guide.typ     # bei jeder Änderung neu setzen
+typst compile --root . guide.typ     # produces guide.pdf
+typst watch   --root . guide.typ     # recompile on every change
 ```
 
-Auf NixOS genügt zum Beispiel:
+On NixOS, for example:
 
 ```nix
 environment.systemPackages = [ pkgs.typst ];
 fonts.packages = with pkgs; [ inter jetbrains-mono ];
 ```
 
-Oder ohne Installation: `nix shell nixpkgs#typst -c typst compile --root . guide.typ`
+Or without installing anything: `nix shell nixpkgs#typst -c typst compile --root . guide.typ`
 
-## Struktur
+## Layout
 
 ```
-guide.typ                 Hauptdokument: Titel, Inhalt, Lesehilfe, Kapitel
-kapitel/
-  01-flake.typ            Flake, Repository-Aufbau, Nix-Bausteine
-  02-system.typ           nix, Auto-Upgrade, Bootloader, systemd, SSH, sudo, Locale
-  03-benutzer.typ         Benutzerkonto, Home Manager
+guide.typ                 main document: cover, contents, reading guide, chapters
+kapitel/                  chapters
+  01-flake.typ            flake, repository layout, Nix building blocks
+  02-system.typ           nix, auto-upgrade, bootloader, systemd, SSH, sudo, locale
+  03-benutzer.typ         user account, Home Manager
   04-dienste.typ          NetworkManager, PipeWire, keyd, udiskie
-  05-hardware.typ         Grafik, Akku, Deckel, TLP, Bluetooth, Kernel
-  06-erscheinungsbild.typ Stylix, Schriften
+  05-hardware.typ         graphics, battery, lid, TLP, Bluetooth, kernel
+  06-erscheinungsbild.typ Stylix, fonts
   07-mango.typ            Mango, greetd, swaylock, mako
   08-shell.typ            zsh, starship, git, ripgrep, bat, eza, zoxide, fzf
   09-terminal.typ         ghostty, yazi, mpv, zathura, swayimg, wpaperd
-  10-neovim.typ           Neovim, lazy.nvim aus Nix, Plugins, tinymist
+  10-neovim.typ           Neovim, lazy.nvim from Nix, plugins, tinymist
   11-browser.typ          Firefox, Chromium, Tor Browser, Claude Code
   12-backup.typ           agenix, restic, syncthing
-  13-ausbau.typ           Module, die noch fehlen (nix-ld, direnv, podman, …)
+  13-ausbau.typ           modules not used yet (nix-ld, direnv, podman, …)
 template/
-  bauhaus.typ             Layout, Farben, Bausteine
-  bauhaus.tmTheme         Syntaxfarben für Codeblöcke
+  bauhaus.typ             layout, colours, building blocks
+  bauhaus.tmTheme         syntax colours for code blocks
 ```
 
-## Einen Eintrag hinzufügen
+## Adding an entry
+
+The template's functions and parameters have German names (`programm`, `paket`,
+`konfig`, `doku`, `art`, …).
 
 ```typst
-#programm("werkzeug",
-  paket: "werkzeug",
-  konfig: "programs.werkzeug",
-  doku: "werkzeug(1)",
-  art: "Kategorie",
+#programm("tool",
+  paket: "tool",                 // package
+  konfig: "programs.tool",       // configuration root
+  doku: "tool(1)",               // documentation
+  art: "Category",               // kind
 )[
-  Ein Satz: wofür es da ist.
+  One sentence: what it is for.
 ]
 
 === Deklarativ
 
 #hm(datei: "modules/cli.nix")[```nix
-programs.werkzeug.enable = true;
+programs.tool.enable = true;
 ```]
 
 === Optionen
 
 #optionen(
-  ("programs.werkzeug.enable", "bool", "false",
-    [Beschreibung aus der Referenz.], "werkzeug --help"),
+  ("programs.tool.enable", "bool", "false",
+    [Description from the reference.], "tool --help"),
 )
 
 === Erweiterbar
 
 #optionen(
-  ("programs.werkzeug.settings", "attrs", "{ }",
-    [Noch nicht gesetzt, aber nützlich.], "werkzeug(5)"),
+  ("programs.tool.settings", "attrs", "{ }",
+    [Not set yet, but useful.], "tool(5)"),
 )
 ```
 
-Weitere Bausteine im Template: `#nixos[…]` (Systemebene), `#vorschlag[…]` (Beispielcode, der
-noch nicht im Repository steht), `#tabelle(…)`, `#hinweis[…]`.
+More building blocks in the template: `#nixos[…]` (system level), `#vorschlag[…]` (example
+code that is not in the repository yet), `#tabelle(…)` (table), `#hinweis[…]` (note).
 
-Ein neues Kapitel beginnt mit `= Titel` in einer eigenen Datei unter `kapitel/` und wird in
-`guide.typ` per `#include` eingebunden. Inhaltsverzeichnis, Farbspektrum und Daumenregister
-aktualisieren sich von selbst.
+A new chapter starts with `= Title` in its own file under `kapitel/` and is added to
+`guide.typ` with `#include`. Table of contents, colour spectrum and thumb index update
+automatically.
 
-## Quellen
+## Sources
 
-- [NixOS-Optionen](https://search.nixos.org/options)
-- [Home-Manager-Optionen](https://nix-community.github.io/home-manager/options.xhtml)
-- Projektdokumentation von [Stylix](https://nix-community.github.io/stylix/),
-  [agenix](https://ryantm.github.io/agenix/) und [mango](https://mangowm.github.io)
-- READMEs bzw. `:help` der Neovim-Plugins
+- [NixOS options](https://search.nixos.org/options)
+- [Home Manager options](https://nix-community.github.io/home-manager/options.xhtml)
+- Project documentation of [Stylix](https://nix-community.github.io/stylix/),
+  [agenix](https://ryantm.github.io/agenix/) and [mango](https://mangowm.github.io)
+- READMEs and `:help` of the Neovim plugins
 
-Optionsnamen wurden gegen die Referenzen geprüft. Die Beschreibungen sind deutsche
-Kurzfassungen der Referenztexte.
+Option names were checked against the references. The descriptions are condensed German
+versions of the reference texts.
 
-## Lizenz
+## License
 
-[MIT](LICENSE): Template und Inhalt. Die eingebetteten Schriften Inter und JetBrains Mono
-stehen unter der SIL Open Font License.
+[MIT](LICENSE): template and content. The embedded fonts Inter and JetBrains Mono are
+licensed under the SIL Open Font License.
