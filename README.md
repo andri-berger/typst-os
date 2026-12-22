@@ -1,5 +1,7 @@
 # NixOS-Guide
 
+![Titelseite, Lesehilfe und Kapitel „Nix & System“ des NixOS-Guide](assets/vorschau.png)
+
 **Das ganze System als Beschreibung, nicht als Abfolge von Befehlen.**
 
 Ein Guide zur eigenen NixOS-Konfiguration, gesetzt mit [Typst](https://typst.app). Er hat
@@ -126,4 +128,5 @@ Kurzfassungen der Referenztexte.
 
 ## Lizenz
 
-<!-- z. B. MIT für das Template, CC BY 4.0 für den Inhalt -->
+[MIT](LICENSE): Template und Inhalt. Die eingebetteten Schriften Inter und JetBrains Mono
+stehen unter der SIL Open Font License.
