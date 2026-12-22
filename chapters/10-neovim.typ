@@ -2,8 +2,8 @@
 
 = Neovim
 
-`modules/neovim.nix` und `modules/nvim/`: Nix liefert alle Plugins, lazy.nvim lädt sie nur
-(Tasten, Ereignisse, `opts`) und lädt nie etwas herunter. Versionen kommen aus dem Flake.
+`modules/neovim.nix` and `modules/nvim/`: Nix provides every plugin, lazy.nvim only loads
+them (keys, events, `opts`) and never downloads anything. Versions come from the flake.
 
 #programm("neovim",
   paket: "neovim",
@@ -11,11 +11,11 @@
   doku: ":help",
   art: "Editor",
 )[
-  Eigene Lua-Dateien bleiben unverändert im Repository und werden nach `~/.config/nvim`
-  verlinkt. Sprachserver und Vorschauhelfer liegen nur im `PATH` von Neovim.
+  The own Lua files stay unchanged in the repository and are linked to `~/.config/nvim`.
+  Language servers and preview helpers live only on Neovim's `PATH`.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #hm(datei: "modules/neovim.nix")[```nix
 programs.neovim = {
@@ -43,51 +43,51 @@ xdg.configFile = {
 };
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
   ("programs.neovim.enable", "bool", "false",
-    [Neovim installieren.], "nvim --version"),
+    [Install Neovim.], "nvim --version"),
   ("programs.neovim.defaultEditor", "bool", "false",
-    [Neovim über `EDITOR` und `VISUAL` als Standardeditor setzen.], "echo $EDITOR"),
-  ("programs.neovim.extraPackages", "Liste von Paketen", "[ ]",
-    [Zusätzliche Pakete, die nvim zur Verfügung stehen.], ":checkhealth"),
-  ("programs.neovim.plugins", "Liste (Paket oder Untermodul)", "[ ]",
-    [Vim-Plugins, optional mit Konfiguration. Hier nur der Tree-sitter-Parser für Typst.], ":checkhealth nvim-treesitter"),
-  ("programs.neovim.initLua", "Zeilen", "\"\"",
-    [Inhalt von `init.lua`; Reihenfolge mit `lib.mkBefore`/`mkAfter` steuerbar.], ":edit $MYVIMRC"),
-  ("xdg.configFile.<name>.source", "Pfad", none,
-    [Datei oder Verzeichnis, das nach `~/.config/<name>` verlinkt wird.], "ls -l ~/.config/nvim"),
-  ("xdg.configFile.<name>.executable", "bool oder null", "null",
-    [Ausführbit setzen (Skript `preview/open`).], "—"),
+    [Set Neovim as default editor via `EDITOR` and `VISUAL`.], "echo $EDITOR"),
+  ("programs.neovim.extraPackages", "list of packages", "[ ]",
+    [Extra packages available to nvim.], ":checkhealth"),
+  ("programs.neovim.plugins", "list (package or submodule)", "[ ]",
+    [Vim plugins, optionally with configuration. Here only the Tree-sitter parser for Typst.], ":checkhealth nvim-treesitter"),
+  ("programs.neovim.initLua", "lines", "\"\"",
+    [Contents of `init.lua`; order controllable with `lib.mkBefore`/`mkAfter`.], ":edit $MYVIMRC"),
+  ("xdg.configFile.<name>.source", "path", none,
+    [File or directory linked to `~/.config/<name>`.], "ls -l ~/.config/nvim"),
+  ("xdg.configFile.<name>.executable", "bool or null", "null",
+    [Set the execute bit (script `preview/open`).], "—"),
 )
 
-=== Erweiterbar
+=== Extensible
 
 #optionen(
   ("programs.neovim.viAlias · vimAlias · vimdiffAlias", "bool", "false",
-    [`vi`, `vim` bzw. `vimdiff` starten Neovim.], "vim --version"),
+    [`vi`, `vim` or `vimdiff` start Neovim.], "vim --version"),
   ("programs.neovim.withPython3", "bool", "false (stateVersion ≥ 26.05)",
-    [Python-3-Provider für Python-Plugins.], ":checkhealth provider"),
+    [Python 3 provider for Python plugins.], ":checkhealth provider"),
   ("programs.neovim.withNodeJs", "bool", "false",
-    [Node-Provider für Node-Plugins.], ":checkhealth provider"),
-  ("programs.neovim.extraLuaPackages", "Funktion", none,
-    [Lua-Pakete für Plugins, z. B. `ps: [ ps.magick ]`.], "—"),
-  ("programs.neovim.extraPython3Packages", "Funktion", none,
-    [Python-Pakete für Plugins.], "—"),
+    [Node provider for Node plugins.], ":checkhealth provider"),
+  ("programs.neovim.extraLuaPackages", "function", none,
+    [Lua packages for plugins, e.g. `ps: [ ps.magick ]`.], "—"),
+  ("programs.neovim.extraPython3Packages", "function", none,
+    [Python packages for plugins.], "—"),
 )
 
 #programm("lazy.nvim",
   paket: "vimPlugins.lazy-nvim",
   konfig: "nvim/lua/lazies.lua",
   doku: ":help lazy.nvim",
-  art: "Plugin-Lader",
+  art: "Plugin loader",
 )[
-  Läuft im Entwicklungsmodus: jedes Plugin wird aus dem von Nix gebauten Ordner
-  `lazyPlugins` (ein `linkFarm`) per Repository-Namen gefunden.
+  Runs in dev mode: every plugin is found by its repository name in the folder `lazyPlugins`
+  (a `linkFarm`) that Nix builds.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #hm(datei: "modules/neovim.nix")[```nix
 lazyPlugins = pkgs.linkFarm "lazy-plugins" {
@@ -117,24 +117,24 @@ require("lazy").setup({
 })
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("dev.path · dev.patterns", "Pfad · Liste", none,
-    [Plugins, deren Name auf ein Muster passt, aus diesem lokalen Ordner laden. `""` passt auf alle.], ":Lazy"),
+  ("dev.path · dev.patterns", "path · list", none,
+    [Load plugins whose name matches a pattern from this local folder. `""` matches all.], ":Lazy"),
   ("dev.fallback", "bool", "false",
-    [Fehlt ein Plugin lokal, nicht aus dem Netz holen.], "—"),
+    [If a plugin is missing locally, don't fetch it from the network.], "—"),
   ("install.missing", "bool", "true",
-    [Fehlende Plugins beim Start installieren — hier aus.], ":Lazy install"),
+    [Install missing plugins on startup — off here.], ":Lazy install"),
   ("checker.enabled", "bool", "false",
-    [Regelmäßig nach Updates suchen.], ":Lazy check"),
-  ("lockfile", "Pfad", "config/lazy-lock.json",
-    [Ort des Lockfiles; ungenutzt, aus `~/.config` herausgelegt.], "—"),
+    [Check for updates periodically.], ":Lazy check"),
+  ("lockfile", "path", "config/lazy-lock.json",
+    [Location of the lockfile; unused, moved out of `~/.config`.], "—"),
   ("performance.reset_packpath · rtp.reset", "bool", "true",
-    [Paket- und Laufzeitpfad zurücksetzen. Aus, damit Stylix-Farben und der Typst-Parser aus Nix sichtbar bleiben.],
+    [Reset package path and runtime path. Off, so Stylix colours and the Typst parser from Nix stay visible.],
     ":set rtp?"),
   ("rocks.enabled", "bool", "true",
-    [luarocks-Unterstützung; ohne Netzzugriff nicht nötig.], "—"),
+    [luarocks support; not needed without network access.], "—"),
 )
 
 #programm("nvim-treesitter",
@@ -143,26 +143,26 @@ require("lazy").setup({
   doku: ":help treesitter",
   art: "Syntax",
 )[
-  Nur der Typst-Parser samt Abfragen; gestartet per Autocommand beim Dateityp `typst`.
+  Only the Typst parser with its queries; started by an autocommand for the file type `typst`.
 ]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("nvim-treesitter.withPlugins", "Funktion → Paket", none,
-    [Baut nvim-treesitter mit genau den gewählten Parsern (hier `p.typst`).], ":InspectTree"),
+  ("nvim-treesitter.withPlugins", "function → package", none,
+    [Builds nvim-treesitter with exactly the chosen parsers (here `p.typst`).], ":InspectTree"),
 )
 
 #programm("flash.nvim",
   paket: "vimPlugins.flash-nvim",
   konfig: "nvim/lua/plugins/flash-1.lua",
   doku: ":help flash.nvim",
-  art: "Bewegung",
+  art: "Motion",
 )[
-  Springen per Suchmarke, Standardoptionen; geladen bei `VeryLazy`.
+  Jumping by search labels, default options; loaded on `VeryLazy`.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #konfig("modules/nvim/lua/plugins/flash-1.lua", marke: "Lua")[```lua
 return {
@@ -179,26 +179,26 @@ return {
 }
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
   ("opts", "Flash.Config", "{ }",
-    [Standardkonfiguration von flash.nvim.], ":help flash.nvim-configuration"),
-  ("keys", "Liste", none,
-    [Tasten, die das Plugin laden und belegen (lazy.nvim-Spezifikation).], ":map s"),
+    [Default configuration of flash.nvim.], ":help flash.nvim-configuration"),
+  ("keys", "list", none,
+    [Keys that load and bind the plugin (lazy.nvim spec).], ":map s"),
 )
 
 #programm("fzf-lua",
   paket: "vimPlugins.fzf-lua",
   konfig: "nvim/lua/plugins/fzf-lua.lua",
   doku: ":help fzf-lua",
-  art: "Auswahl",
+  art: "Picker",
 )[
-  Picker für Dateien, Grep, Puffer, Hilfe und Verlauf. Bilder werden mit chafa, PDFs mit
-  dem eigenen Skript `pdf-preview` im Terminal vorgeschaut.
+  Pickers for files, grep, buffers, help and history. Images are previewed with chafa, PDFs
+  with the custom script `pdf-preview` in the terminal.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #hm(datei: "modules/neovim.nix")[```nix
 pdf-preview = pkgs.writeShellApplication {
@@ -225,25 +225,25 @@ opts = {
 },
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("previewers.builtin.extensions", "Tabelle", "{ }",
-    [Dateiendung → externer Befehl für die Vorschau im eingebauten Previewer.], ":FzfLua files"),
-  ("dependencies", "Liste", none,
-    [nvim-web-devicons für Dateisymbole (ebenfalls aus Nix).], "—"),
+  ("previewers.builtin.extensions", "table", "{ }",
+    [File extension → external command for previewing in the builtin previewer.], ":FzfLua files"),
+  ("dependencies", "list", none,
+    [nvim-web-devicons for file icons (also from Nix).], "—"),
 )
 
 #programm("yazi.nvim",
   paket: "vimPlugins.yazi-nvim",
   konfig: "nvim/lua/plugins/yazi.lua",
   doku: ":help yazi.nvim",
-  art: "Dateimanager",
+  art: "File manager",
 )[
-  yazi als schwebendes Fenster; netrw wird gar nicht erst geladen.
+  yazi as a floating window; netrw is not loaded at all.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #konfig("modules/nvim/lua/plugins/yazi.lua", marke: "Lua")[```lua
 return {
@@ -263,26 +263,26 @@ return {
 }
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
   ("open_for_directories", "bool", "false",
-    [yazi statt netrw öffnen, wenn ein Verzeichnis bearbeitet wird.], "nvim ."),
-  ("keymaps.show_help", "Taste", "<f1>",
-    [Taste für die Hilfe im yazi-Fenster.], ":Yazi"),
+    [Open yazi instead of netrw when editing a directory.], "nvim ."),
+  ("keymaps.show_help", "key", "<f1>",
+    [Key for the help in the yazi window.], ":Yazi"),
 )
 
 #programm("scrollfix.nvim",
   paket: "vimUtils.buildVimPlugin",
   konfig: "nvim/lua/plugins/scrollfix.lua",
   doku: "github.com/trkwyk/scrollfix.nvim",
-  art: "Ansicht",
+  art: "View",
 )[
-  Nicht in nixpkgs: selbst verpackt, auf eine Revision festgelegt. Hält den Cursor auf 66 %
-  der Fensterhöhe.
+  Not in nixpkgs: packaged by hand and pinned to a revision. Keeps the cursor at 66 % of the
+  window height.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #hm(datei: "modules/neovim.nix")[```nix
 scrollfix-nvim = pkgs.vimUtils.buildVimPlugin {
@@ -300,47 +300,47 @@ scrollfix-nvim = pkgs.vimUtils.buildVimPlugin {
 opts = { scrollfix = 66, fixeof = true, scrollinfo = false }
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
   ("scrollfix", "int (%)", "50",
-    [Prozent der Fensterhöhe, auf der die Cursorzeile fixiert wird.], ":set scrolloff?"),
+    [Percentage of the window height at which the cursor line is fixed.], ":set scrolloff?"),
   ("fixeof", "bool", "true",
-    [Auch am Dateiende fixieren und darunter Leerraum lassen.], "—"),
+    [Also fix it near the end of the file and leave space below.], "—"),
   ("scrollinfo", "bool", "false",
-    [Hinweis anzeigen, wenn scrollfix eingreift.], "—"),
+    [Show a message when scrollfix steps in.], "—"),
 )
 
 #programm("auto-save.nvim",
   paket: "vimPlugins.auto-save-nvim",
   konfig: "nvim/lua/plugins/auto-save.lua",
   doku: "github.com/okuuva/auto-save.nvim",
-  art: "Speichern",
+  art: "Saving",
 )[
-  Automatisches Speichern mit Standardauslösern; geladen bei `InsertLeave`/`TextChanged`.
+  Automatic saving with the default triggers; loaded on `InsertLeave`/`TextChanged`.
 ]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("opts", "Tabelle", "{ }",
-    [Standard: sofort bei `BufLeave`, `FocusLost`, `QuitPre`, `VimSuspend`; verzögert (1000 ms) nach `InsertLeave`, `TextChanged`.],
+  ("opts", "table", "{ }",
+    [Default: immediately on `BufLeave`, `FocusLost`, `QuitPre`, `VimSuspend`; deferred (1000 ms) after `InsertLeave`, `TextChanged`.],
     ":ASToggle"),
-  ("cmd · event", "Auslöser", none,
-    [Lädt das Plugin beim Befehl `ASToggle` bzw. bei den Ereignissen.], ":Lazy"),
+  ("cmd · event", "triggers", none,
+    [Loads the plugin on the command `ASToggle` or on these events.], ":Lazy"),
 )
 
 #programm("typst-preview.nvim",
   paket: "vimPlugins.typst-preview-nvim",
   konfig: "nvim/lua/plugins/preview.lua",
   doku: ":help typst-preview",
-  art: "Vorschau",
+  art: "Preview",
 )[
-  Live-Vorschau in einem eigenen Firefox-Fenster (`~/.config/preview/open`, App-ID
-  `typst-preview`), das Mango ohne Fokuswechsel öffnet. tinymist kommt aus Nix.
+  Live preview in a dedicated Firefox window (`~/.config/preview/open`, app ID
+  `typst-preview`) that Mango opens without stealing focus. tinymist comes from Nix.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #konfig("modules/nvim/lua/plugins/preview.lua", marke: "Lua")[```lua
 opts = {
@@ -357,21 +357,21 @@ opts = {
 },
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("open_cmd", "Formatstring", "nil",
-    [Befehl zum Öffnen der Vorschau-URL (`%s`).], ":TypstPreview"),
+  ("open_cmd", "format string", "nil",
+    [Command to open the preview URL (`%s`).], ":TypstPreview"),
   ("invert_colors", "never | auto | always", "never",
-    [Schwarz und Weiß in der Vorschau vertauschen.], "—"),
+    [Invert black and white in the preview.], "—"),
   ("partial_rendering", "bool", "true",
-    [Nur den sichtbaren Teil rendern — deutlich schneller bei großen Dokumenten.], "—"),
+    [Only render the visible part — much faster for large documents.], "—"),
   ("follow_cursor", "bool", "true",
-    [Vorschau folgt dem Cursor; hier eigene Lösung in `options.lua`.], ":TypstPreviewFollowCursorToggle"),
-  ("dependencies_bin", "Tabelle", "nil",
-    [Pfade zu tinymist/websocat; überspringt den Download (auf NixOS nötig).], "—"),
-  ("get_root", "Funktion", "Verzeichnis der Datei",
-    [Projektwurzel bestimmen: Ordner mit „50 Marcel-Proust“, sonst `TYPST_ROOT`, sonst Dateiordner.],
+    [The preview follows the cursor; here handled in `options.lua` instead.], ":TypstPreviewFollowCursorToggle"),
+  ("dependencies_bin", "table", "nil",
+    [Paths to tinymist/websocat; skips the download (necessary on NixOS).], "—"),
+  ("get_root", "function", "directory of the file",
+    [Determine the project root: folder containing "50 Marcel-Proust", else `TYPST_ROOT`, else the file's folder.],
     "typst compile --root"),
 )
 
@@ -379,46 +379,46 @@ opts = {
   paket: "vimPlugins.remember-nvim",
   konfig: "nvim/lua/plugins/remember.lua",
   doku: "github.com/vladdoster/remember.nvim",
-  art: "Sitzung",
+  art: "Session",
 )[
-  Öffnet Dateien an der letzten Bearbeitungsstelle; Commit-Nachrichten ausgenommen.
+  Reopens files at the last edit position; commit messages are excluded.
 ]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("opts", "Tabelle", "{ }",
-    [Standardverhalten (Port von vim-lastplace).], "—"),
+  ("opts", "table", "{ }",
+    [Default behaviour (port of vim-lastplace).], "—"),
 )
 
 #programm("snacks.nvim",
   paket: "vimPlugins.snacks-nvim",
   konfig: "nvim/lua/plugins/min-dim.lua",
   doku: ":help snacks-dim",
-  art: "Fokus",
+  art: "Focus",
 )[
-  Aus der Sammlung snacks.nvim nur das Modul `dim`: Code außerhalb des aktuellen Bereichs
-  wird abgedunkelt.
+  From the snacks.nvim collection only the `dim` module: code outside the current scope is
+  dimmed.
 ]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("opts.dim", "Tabelle", "{ }",
-    [Konfiguration des Moduls dim; leer = Standardwerte.], [`:lua Snacks.dim()`]),
+  ("opts.dim", "table", "{ }",
+    [Configuration of the dim module; empty = defaults.], [`:lua Snacks.dim()`]),
 )
 
 #programm("tinymist",
   paket: "tinymist",
   konfig: "nvim/lsp/tinymist.lua",
   doku: "tinymist --help",
-  art: "Sprachserver",
+  art: "Language server",
 )[
-  Typst-Sprachserver über die eingebaute LSP-Konfiguration von Neovim (`lsp/*.lua`);
-  Formatierung mit typstyle, kein PDF-Export aus dem Editor.
+  Typst language server via Neovim's builtin LSP configuration (`lsp/*.lua`); formatting with
+  typstyle, no PDF export from the editor.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #konfig("modules/nvim/lsp/tinymist.lua", marke: "Lua")[```lua
 return {
@@ -434,17 +434,17 @@ return {
 }
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
-  ("root_markers", "Liste", none,
-    [Dateien oder Ordner, die die Projektwurzel kennzeichnen.], ":checkhealth vim.lsp"),
-  ("settings.rootPath", "Pfad", none,
-    [Wurzel für absolute Importe; hier aus `TYPST_ROOT`.], "typst compile --root"),
+  ("root_markers", "list", none,
+    [Files or folders marking the project root.], ":checkhealth vim.lsp"),
+  ("settings.rootPath", "path", none,
+    [Root for absolute imports; here from `TYPST_ROOT`.], "typst compile --root"),
   ("settings.formatterMode", "typstyle | typstfmt | disable", none,
-    [Formatierer für `vim.lsp.buf.format()`.], "typstyle --help"),
+    [Formatter for `vim.lsp.buf.format()`.], "typstyle --help"),
   ("settings.exportPdf", "never | onSave | onType", none,
-    [Wann tinymist ein PDF schreibt.], "typst compile"),
+    [When tinymist writes a PDF.], "typst compile"),
   ("settings.semanticTokens", "enable | disable", none,
-    [Semantische Hervorhebung durch den Server; aus, Tree-sitter übernimmt.], "—"),
+    [Semantic highlighting by the server; off, Tree-sitter takes over.], "—"),
 )

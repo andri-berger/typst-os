@@ -1,26 +1,25 @@
 #import "template/bauhaus.typ": *
 
 #show: dossier.with(
-  titel: "NixOS-Guide",
-  untertitel: [Die eigene Konfiguration, Option für Option — deklarativ, aus der API-Referenz.],
-  autor: "Dein Name",
+  titel: "NixOS Guide",
+  untertitel: [My own configuration, option by option — declarative, from the API reference.],
+  autor: "Your Name",
   version: "0.1",
 )
 
 #inhalt()
 #lesehilfe()
 
-#include "kapitel/01-flake.typ"
-#include "kapitel/02-system.typ"
-#include "kapitel/03-benutzer.typ"
-#include "kapitel/04-dienste.typ"
-#include "kapitel/05-hardware.typ"
-#include "kapitel/06-erscheinungsbild.typ"
-#include "kapitel/07-mango.typ"
-#include "kapitel/08-shell.typ"
-#include "kapitel/09-terminal.typ"
-#include "kapitel/10-neovim.typ"
-#include "kapitel/11-browser.typ"
-#include "kapitel/12-backup.typ"
-#include "kapitel/13-ausbau.typ"
-
+#include "chapters/01-flake.typ"
+#include "chapters/02-system.typ"
+#include "chapters/03-users.typ"
+#include "chapters/04-services.typ"
+#include "chapters/05-hardware.typ"
+#include "chapters/06-appearance.typ"
+#include "chapters/07-mango.typ"
+#include "chapters/08-shell.typ"
+#include "chapters/09-terminal.typ"
+#include "chapters/10-neovim.typ"
+#include "chapters/11-browsers.typ"
+#include "chapters/12-backup.typ"
+#include "chapters/13-extensions.typ"

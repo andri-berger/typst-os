@@ -1,6 +1,6 @@
 # typstOs configuration
 
-![Cover, reading guide and the chapter "Nix & System" of the NixOS guide](assets/vorschau.png)
+![Cover, reading guide and the chapter "Nix & System" of the NixOS guide](assets/preview.png)
 
 **The whole system as a description, not as a sequence of commands.**
 
@@ -8,8 +8,6 @@ A guide to my own NixOS configuration, typeset with [Typst](https://typst.app). 
 a single subject: the **declarative** way. No commands to memorise, no dotfiles to
 maintain by hand. All that counts is what is written in the configuration, because
 `nixos-rebuild switch` produces exactly that state, reproducibly on every machine.
-
-The guide itself is written in German.
 
 ## The core: declarative
 
@@ -29,9 +27,9 @@ Design follows Bauhaus principles: basic shapes, a strict grid, one colour spect
 
 | Shape | Section | Content |
 |---|---|---|
-| ● Circle | **Deklarativ** (core) | Excerpt from the repository, with file and layer (NixOS / Home Manager) in the tab |
-| ▲ Triangle | **Optionen** | Every option used: type, default, description from the reference and the matching CLI or man page |
-| ■ Square | **Erweiterbar** | Practically relevant options that are not set yet |
+| ● Circle | **Declarative** (core) | Excerpt from the repository, with file and layer (NixOS / Home Manager) in the tab |
+| ▲ Triangle | **Options** | Every option used: type, default, description from the reference and the matching CLI or man page |
+| ■ Square | **Extensible** | Practically relevant options that are not set yet |
 
 Each program automatically gets its own colour from a rainbow of 10 anchor colours,
 ascending in document order. As programs are added, the steps become finer.
@@ -58,20 +56,20 @@ Or without installing anything: `nix shell nixpkgs#typst -c typst compile --root
 
 ```
 guide.typ                 main document: cover, contents, reading guide, chapters
-kapitel/                  chapters
+chapters/
   01-flake.typ            flake, repository layout, Nix building blocks
   02-system.typ           nix, auto-upgrade, bootloader, systemd, SSH, sudo, locale
-  03-benutzer.typ         user account, Home Manager
-  04-dienste.typ          NetworkManager, PipeWire, keyd, udiskie
+  03-users.typ            user account, Home Manager
+  04-services.typ         NetworkManager, PipeWire, keyd, udiskie
   05-hardware.typ         graphics, battery, lid, TLP, Bluetooth, kernel
-  06-erscheinungsbild.typ Stylix, fonts
+  06-appearance.typ       Stylix, fonts
   07-mango.typ            Mango, greetd, swaylock, mako
   08-shell.typ            zsh, starship, git, ripgrep, bat, eza, zoxide, fzf
   09-terminal.typ         ghostty, yazi, mpv, zathura, swayimg, wpaperd
   10-neovim.typ           Neovim, lazy.nvim from Nix, plugins, tinymist
-  11-browser.typ          Firefox, Chromium, Tor Browser, Claude Code
+  11-browsers.typ         Firefox, Chromium, Tor Browser, Claude Code
   12-backup.typ           agenix, restic, syncthing
-  13-ausbau.typ           modules not used yet (nix-ld, direnv, podman, …)
+  13-extensions.typ       modules not used yet (nix-ld, direnv, podman, …)
 template/
   bauhaus.typ             layout, colours, building blocks
   bauhaus.tmTheme         syntax colours for code blocks
@@ -92,20 +90,20 @@ The template's functions and parameters have German names (`programm`, `paket`,
   One sentence: what it is for.
 ]
 
-=== Deklarativ
+=== Declarative
 
 #hm(datei: "modules/cli.nix")[```nix
 programs.tool.enable = true;
 ```]
 
-=== Optionen
+=== Options
 
 #optionen(
   ("programs.tool.enable", "bool", "false",
     [Description from the reference.], "tool --help"),
 )
 
-=== Erweiterbar
+=== Extensible
 
 #optionen(
   ("programs.tool.settings", "attrs", "{ }",
@@ -116,7 +114,7 @@ programs.tool.enable = true;
 More building blocks in the template: `#nixos[…]` (system level), `#vorschlag[…]` (example
 code that is not in the repository yet), `#tabelle(…)` (table), `#hinweis[…]` (note).
 
-A new chapter starts with `= Title` in its own file under `kapitel/` and is added to
+A new chapter starts with `= Title` in its own file under `chapters/` and is added to
 `guide.typ` with `#include`. Table of contents, colour spectrum and thumb index update
 automatically.
 
@@ -128,8 +126,8 @@ automatically.
   [agenix](https://ryantm.github.io/agenix/) and [mango](https://mangowm.github.io)
 - READMEs and `:help` of the Neovim plugins
 
-Option names were checked against the references. The descriptions are condensed German
-versions of the reference texts.
+Option names were checked against the references. The descriptions are condensed versions
+of the reference texts.
 
 ## License
 
